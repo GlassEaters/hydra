@@ -41,7 +41,6 @@ const processDistributeWalletStruct = new beet.BeetArgsStruct<
  */
 export type ProcessDistributeWalletInstructionAccounts = {
   payer: web3.PublicKey;
-  staccMaybe: web3.PublicKey;
   member: web3.PublicKey;
   authority: web3.PublicKey;
   membershipVoucher: web3.PublicKey;
@@ -74,7 +73,6 @@ export function createProcessDistributeWalletInstruction(
 ) {
   const {
     payer,
-    staccMaybe,
     member,
     authority,
     membershipVoucher,
@@ -96,11 +94,6 @@ export function createProcessDistributeWalletInstruction(
       pubkey: payer,
       isWritable: false,
       isSigner: true,
-    },
-    {
-      pubkey: staccMaybe,
-      isWritable: true,
-      isSigner: false,
     },
     {
       pubkey: member,

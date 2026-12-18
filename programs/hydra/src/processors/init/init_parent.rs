@@ -1,5 +1,5 @@
 use crate::error::HydraError;
-use crate::state::{Fanout, MembershipModel};
+use crate::state::{Fanout, MembershipModel, FANOUT_SIZE};
 use anchor_lang::prelude::*;
 use anchor_spl::token::{Mint, Token};
 
@@ -19,7 +19,7 @@ pub struct InitializeFanout<'info> {
     pub authority: Signer<'info>,
     #[account(
     init,
-    space = 300,
+    space = FANOUT_SIZE,
     seeds = [b"fanout-config", args.name.as_bytes()],
     bump,
     payer = authority

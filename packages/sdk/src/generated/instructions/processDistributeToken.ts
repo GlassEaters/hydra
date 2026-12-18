@@ -41,7 +41,6 @@ const processDistributeTokenStruct = new beet.BeetArgsStruct<
  */
 export type ProcessDistributeTokenInstructionAccounts = {
   payer: web3.PublicKey;
-  staccMaybe: web3.PublicKey;
   member: web3.PublicKey;
   authority: web3.PublicKey;
   membershipMintTokenAccount: web3.PublicKey;
@@ -77,7 +76,6 @@ export function createProcessDistributeTokenInstruction(
 ) {
   const {
     payer,
-    staccMaybe,
     member,
     authority,
     membershipMintTokenAccount,
@@ -102,11 +100,6 @@ export function createProcessDistributeTokenInstruction(
       pubkey: payer,
       isWritable: false,
       isSigner: true,
-    },
-    {
-      pubkey: staccMaybe,
-      isWritable: true,
-      isSigner: false,
     },
     {
       pubkey: member,

@@ -42,7 +42,6 @@ const processDistributeNftStruct = new beet.BeetArgsStruct<
 export type ProcessDistributeNftInstructionAccounts = {
   payer: web3.PublicKey;
   member: web3.PublicKey;
-  staccMaybe: web3.PublicKey;
   authority: web3.PublicKey;
   membershipMintTokenAccount: web3.PublicKey;
   membershipKey: web3.PublicKey;
@@ -77,7 +76,6 @@ export function createProcessDistributeNftInstruction(
   const {
     payer,
     member,
-    staccMaybe,
     authority,
     membershipMintTokenAccount,
     membershipKey,
@@ -103,11 +101,6 @@ export function createProcessDistributeNftInstruction(
     },
     {
       pubkey: member,
-      isWritable: true,
-      isSigner: false,
-    },
-    {
-      pubkey: staccMaybe,
       isWritable: true,
       isSigner: false,
     },
