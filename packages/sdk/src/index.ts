@@ -55,6 +55,7 @@ interface InitializeFanoutArgs {
   membershipModel: MembershipModel;
   totalShares: number;
   mint?: PublicKey;
+  payerRewardBasisPoints?: number;
 }
 
 interface InitializeFanoutForMintArgs {
@@ -104,6 +105,8 @@ interface DistributeMemberArgs {
   fanout: PublicKey;
   fanoutMint?: PublicKey;
   payer: PublicKey;
+  payerTokenAccount?: PublicKey;
+  authority?: PublicKey;
 }
 
 interface DistributeTokenMemberArgs {
@@ -114,6 +117,8 @@ interface DistributeTokenMemberArgs {
   fanoutMint?: PublicKey;
   membershipMintTokenAccount?: PublicKey;
   payer: PublicKey;
+  authority?: PublicKey;
+  payerTokenAccount?: PublicKey;
 }
 
 interface DistributeAllArgs {
@@ -389,6 +394,7 @@ export class FanoutClient {
             nativeAccountBumpSeed: holdingAccountBumpSeed,
             totalShares: opts.totalShares,
             name: opts.name,
+            payerRewardBasisPoints: opts.payerRewardBasisPoints || 666,
           },
           model: opts.membershipModel,
         }
@@ -884,6 +890,8 @@ export class FanoutClient {
           payer: opts.payer,
           member: opts.member,
           fanout: opts.fanout,
+          authority: opts.authority as PublicKey,
+          payerTokenAccount: opts.payerTokenAccount as PublicKey,
         },
         {
           distributeForMint: opts.distributeForMint,
@@ -1046,6 +1054,9 @@ export class FanoutClient {
           payer: opts.payer,
           member: opts.member,
           fanout: opts.fanout,
+
+          authority: opts.authority as PublicKey,
+          payerTokenAccount: opts.payerTokenAccount as PublicKey,
         },
         {
           distributeForMint: opts.distributeForMint,
@@ -1135,6 +1146,9 @@ export class FanoutClient {
           payer: opts.payer,
           member: opts.member,
           fanout: opts.fanout,
+
+          authority: opts.authority as PublicKey,
+          payerTokenAccount: opts.payerTokenAccount as PublicKey,
         },
         {
           distributeForMint: opts.distributeForMint,

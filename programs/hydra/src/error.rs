@@ -93,5 +93,8 @@ pub enum HydraError {
     RemoveSharesMustBeZero,
 
     #[msg("Sending Sol to a SPL token destination will render the sol unusable")]
-    InvalidCloseAccountDestination
+    InvalidCloseAccountDestination,
+
+    #[msg("Payer Associated Token Account must be supplied")]
+    PayerATANotSupplied
 }

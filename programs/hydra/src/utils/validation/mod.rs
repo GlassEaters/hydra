@@ -4,7 +4,8 @@ use anchor_lang::prelude::*;
 use anchor_lang::solana_program::instruction::Instruction;
 use anchor_spl::token::TokenAccount;
 use mpl_token_metadata::state::Metadata;
-use anchor_lang::solana_program::program_memory::{sol_memcmp};
+use mpl_token_metadata::state::TokenMetadataAccount;
+use anchor_lang::solana_program::program_memory::sol_memcmp;
 use anchor_lang::solana_program::pubkey::PUBKEY_BYTES;
 
 pub fn cmp_pubkeys(a: &Pubkey, b: &Pubkey) -> bool {

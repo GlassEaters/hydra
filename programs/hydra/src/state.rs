@@ -2,6 +2,7 @@ use anchor_lang::prelude::*;
 use std::default::Default;
 
 pub const HOLDING_ACCOUNT_SIZE: usize = 1;
+pub const FANOUT_SIZE: usize = 300;
 
 #[derive(AnchorSerialize, AnchorDeserialize, Clone, PartialEq, Copy, Debug)]
 pub enum MembershipModel {
@@ -32,6 +33,7 @@ pub struct Fanout {
     pub membership_model: MembershipModel, //1
     pub membership_mint: Option<Pubkey>,   //32
     pub total_staked_shares: Option<u64>,  //4
+    pub payer_reward_basis_points: u64,    //8
 }
 
 #[account]
